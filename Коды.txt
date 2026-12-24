@@ -1,0 +1,52 @@
+Большой экран.
+
+WindowState = FormWindowState.Maximized;
+
+
+Добавление в авто загрузку
+
+Microsoft.Win32.RegistryKey myKey =
+Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWAREMicrosoftWindowsCurrentVersionRun", true);///Добовление в авто загрузку.
+myKey.SetValue("WindowsFormsApplication2", Application.ExecutablePath);
+
+Удаление из авто загрузки
+
+Microsoft.Win32.RegistryKey myKey =
+Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"SOFTWAREMicrosoftWindowsCurrentVersionRun", true); /// Удаление из автозагрузки
+myKey.DeleteValue("WindowsFormsApplication2");
+
+Отключение клавы
+
+System.Diagnostics.Process.Start("cmd.exe", "/c rundll32 keyboard,disable > nul");
+
+Отключение ALT + F4
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Alt | Keys.F4))
+            {
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+Отключение процесса
+
+            string name = "taskmgr";//процесс, который нужно убить
+            System.Diagnostics.Process[] etc = System.Diagnostics.Process.GetProcesses();//получим процессы
+            foreach (System.Diagnostics.Process anti in etc)//обойдем каждый процесс
+                if (anti.ProcessName.ToLower().Contains(name.ToLower())) anti.Kill();
+
+Текст по нажатию
+
+ textBox1.Text += "0";
+
+Лейблы инфо
+
+             += " " + Environment.OSVersion.ToString();
+             += " " + Environment.SystemDirectory.ToString();
+             += " " + Environment.MachineName.ToString();
+             += " " + Environment.UserName.ToString();
+             += " " + Environment.ProcessorCount.ToString();
+            string host = System.Net.Dns.GetHostName();
+             += " " + System.Net.Dns.GetHostByName(host).AddressList[0];
